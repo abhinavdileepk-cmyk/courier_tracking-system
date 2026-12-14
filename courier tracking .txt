@@ -1,0 +1,97 @@
+/* Courier Tracking System - Phase 1 */
+/* Roll No: 6 */
+#include <stdio.h>
+#define MAX 50
+
+int main()
+{
+    char sender[MAX][30];    /* sender names */
+    char receiver[MAX][30];  /* receiver names */
+    float weight[MAX];       /* parcel weights in kg */
+    int count = 0;           /* parcels booked so far */
+    int choice, sno, i;
+
+    do
+    {
+        /* show the menu */
+        printf("\n===== COURIER TRACKING =====\n");
+        printf("1. Book parcel\n");
+        printf("2. View all parcels\n");
+        printf("3. Search parcel by S.No.\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            /* Functionality 1: book a parcel */
+            if (count == MAX)
+            {
+                printf("List is full. Cannot book more.\n");
+            }
+            else
+            {
+                printf("Enter sender name: ");
+                scanf(" %29[^\n]", sender[count]);
+                printf("Enter receiver name: ");
+                scanf(" %29[^\n]", receiver[count]);
+                printf("Enter weight (kg): ");
+                scanf("%f", &weight[count]);
+                count++;
+                printf("Parcel booked with S.No. %d\n", count);
+            }
+            break;
+
+        case 2:
+            /* Functionality 2: view all parcels */
+            if (count == 0)
+            {
+                printf("No parcels booked yet.\n");
+            }
+            else
+            {
+                printf("\nS.No. Sender          Receiver        Weight(kg)\n");
+                for (i = 0; i < count; i++)
+                {
+                    printf("%-6d%-16s%-16s%.2f\n",
+                           i + 1, sender[i], receiver[i], weight[i]);
+                }
+            }
+            break;
+
+        case 3:
+            /* Functionality 3: search parcel by S.No. */
+            if (count == 0)
+            {
+                printf("No parcels booked yet.\n");
+            }
+            else
+            {
+                printf("Enter S.No.: ");
+                scanf("%d", &sno);
+                if (sno < 1 || sno > count)
+                {
+                    printf("S.No. does not exist.\n");
+                }
+                else
+                {
+                    printf("\nParcel S.No. : %d\n", sno);
+                    printf("Sender : %s\n", sender[sno - 1]);
+                    printf("Receiver : %s\n", receiver[sno - 1]);
+                    printf("Weight (kg) : %.2f\n", weight[sno - 1]);
+                }
+            }
+            break;
+
+        case 4:
+            printf("Thank you. Goodbye!\n");
+            break;
+
+        default:
+            printf("Invalid choice. Try again.\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
